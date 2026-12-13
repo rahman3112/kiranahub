@@ -274,4 +274,6 @@ The backend tests cover:
 - The first version of product matching relied only on exact keys. "Parle-G Original Glucose Biscuits 800 g" and "Parle G Glucose Biscuits Original (800g)" didn't merge. A fuzzy fallback was added, limited to the same brand and size so that different pack sizes never merge.
 - A frontend test expected `₹1,299.5`, but the currency formatter returns `₹1,299.50`. The test was corrected to match the intended display.
 
-**What I still check myself:** _(add 2–3 lines in your own words: which parts you reviewed, what you would change, what you learned.)_
+**How the AI-generated code was checked:** nothing was committed until the full backend and frontend test suites passed, and every bug listed above was caught by a failing test or by the browser walkthrough. The business-critical parts have targeted tests and are the parts to understand line by line: stock reservation in `services/orders.py`, the commission and payout maths (`split_commission`), the status flow (`OrderStatus.FLOW`) and product matching (`pipeline/matching.py`). A fresh clone was installed and tested from scratch to confirm the setup steps in this README.
+
+**What would come next:** pagination and full-text search for large catalogues; price history with price-drop alerts; a real payment gateway (e.g. Razorpay) with webhooks; database migrations with Alembic; a React Native / Expo mobile app on the same API; and CI on GitHub Actions running both test suites on every push.
